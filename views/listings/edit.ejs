@@ -102,8 +102,10 @@
         </div>
       </div>
 
-      <button type="submit" class="btn btn-dark add-btn mt-2">Update Listing</button>
-      <a href="/listings/<%= listing._id %>" class="btn btn-outline-secondary mt-2 ms-2">Cancel</a>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <button type="submit" class="btn btn-dark add-btn w-100 w-sm-auto px-4">Update Listing</button>
+        <a href="/listings/<%= listing._id %>" class="btn btn-outline-secondary w-100 w-sm-auto">Cancel</a>
+      </div>
     </form>
   </div>
 </div>

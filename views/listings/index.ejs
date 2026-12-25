@@ -2,8 +2,8 @@
 
 <!-- Search bar + Filter toggle -->
 <div class="row mt-3">
-  <div class="col-lg-8 col-md-10 offset-lg-2 offset-md-1">
-    <form class="d-flex gap-2" role="search" method="GET" action="/listings">
+  <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+    <form class="search-form" role="search" method="GET" action="/listings">
       <% if (filters.category) { %>
         <input type="hidden" name="category" value="<%= filters.category %>">
       <% } %>
@@ -33,19 +33,21 @@
         placeholder="Search destination, title, or country"
         aria-label="Search"
       />
-      <button class="btn search-btn" type="submit">
-        <i class="fa-solid fa-magnifying-glass"></i>Search
-      </button>
-      <button
-        class="btn btn-outline-secondary rounded-pill px-3 text-nowrap"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#filterPanel"
-        aria-expanded="<%= hasActiveFilters ? 'true' : 'false' %>"
-        aria-controls="filterPanel"
-      >
-        <i class="fa-solid fa-sliders me-1"></i>Filters
-      </button>
+      <div class="search-actions">
+        <button class="btn search-btn" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>Search
+        </button>
+        <button
+          class="btn btn-outline-secondary rounded-pill px-3 text-nowrap"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#filterPanel"
+          aria-expanded="<%= hasActiveFilters ? 'true' : 'false' %>"
+          aria-controls="filterPanel"
+        >
+          <i class="fa-solid fa-sliders me-1"></i>Filters
+        </button>
+      </div>
     </form>
   </div>
 </div>
@@ -142,16 +144,16 @@
       </div>
     </div>
 
-    <div class="mt-3 d-flex gap-2">
-      <button type="submit" class="btn add-btn">Apply Filters</button>
-      <a href="/listings" class="btn btn-outline-secondary">Clear Filters</a>
+    <div class="mt-3 d-flex flex-wrap gap-2">
+      <button type="submit" class="btn add-btn w-100 w-sm-auto">Apply Filters</button>
+      <a href="/listings" class="btn btn-outline-secondary w-100 w-sm-auto">Clear Filters</a>
     </div>
   </form>
 </div>
 
 <!-- Results summary -->
-<div class="d-flex justify-content-between align-items-center mt-3">
-  <p class="text-muted mb-0">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+  <p class="text-muted mb-0 break-anywhere">
     Showing <b><%= allListings.length %></b> of <b><%= totalCount %></b> listing<%= totalCount === 1 ? '' : 's' %>
     <% if (filters.category) { %> in <b><%= filters.category %></b><% } %>
     <% if (filters.country) { %> &middot; <b><%= filters.country %></b><% } %>
@@ -171,7 +173,7 @@
     <a href="/listings" class="btn add-btn">Reset Filters</a>
   </div>
 <% } else { %>
-  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-2">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 g-md-4 mt-1">
     <% for (const listing of allListings) {
       const cardImg = (listing.images && listing.images[0] && listing.images[0].url) || (listing.image && listing.image.url) || "";
       const isSaved = savedSet.has(listing._id.toString());
@@ -179,7 +181,7 @@
       const taxPrice = Math.round(basePrice * 1.18);
     %>
       <div class="col">
-        <div class="card listing-card">
+        <div class="card listing-card mb-0">
           <div class="card-img-wrapper">
             <% if (currUser) { %>
               <form method="POST" action="/listings/<%= listing._id %>/favorite" class="wishlist-form">
@@ -189,7 +191,7 @@
               </form>
             <% } %>
             <a href="/listings/<%= listing._id %>" class="listing-link">
-              <img src="<%= cardImg %>" class="card-img-top" alt="<%= listing.title %>" style="height: 20rem;">
+              <img src="<%= cardImg %>" class="card-img-top listing-card-img" alt="<%= listing.title %>">
               <div class="card-img-overlay"></div>
             </a>
           </div>
@@ -203,7 +205,7 @@
                   </span>
                 <% } %>
               </div>
-              <div class="text-muted small">
+              <div class="text-muted small text-truncate">
                 <%= listing.location %>, <%= listing.country %>
                 <% if (listing.category) { %> &middot; <%= listing.category %><% } %>
               </div>
@@ -224,7 +226,7 @@
 <!-- Pagination -->
 <% if (totalPages > 1) { %>
   <nav aria-label="Listings pagination" class="mt-4">
-    <ul class="pagination justify-content-center">
+    <ul class="pagination pagination-sm flex-wrap justify-content-center gap-1">
       <li class="page-item <%= currentPage <= 1 ? 'disabled' : '' %>">
         <a class="page-link" href="<%= buildQuery({ page: currentPage - 1 }) %>">Previous</a>
       </li>

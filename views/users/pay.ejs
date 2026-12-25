@@ -5,13 +5,13 @@
   const img = listing && ((listing.images && listing.images[0] && listing.images[0].url) || (listing.image && listing.image.url));
 %>
 
-<div class="row mt-4 g-4">
-  <div class="col-lg-7">
-    <div class="card booking-card p-4">
+<div class="row mt-3 mt-md-4 g-3 g-lg-4">
+  <div class="col-lg-7 order-2 order-lg-1">
+    <div class="card booking-card p-3 p-md-4">
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <h3 class="mb-0">Complete Payment</h3>
         <% if (expiresAtIso) { %>
-          <span class="badge bg-warning text-dark fs-6" id="hold-timer" data-expires="<%= expiresAtIso %>">
+          <span class="badge bg-warning text-dark fs-6 text-wrap" id="hold-timer" data-expires="<%= expiresAtIso %>">
             <i class="fa-regular fa-clock me-1"></i>Hold: calculating...
           </span>
         <% } %>
@@ -48,7 +48,7 @@ RAZORPAY_KEY_SECRET=your_test_key_secret</pre>
       <% } %>
 
       <hr class="my-4">
-      <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
         <a href="/bookings" class="text-decoration-none text-muted small">&larr; Back to Bookings</a>
         <form method="POST" action="/bookings/<%= booking._id %>/cancel?_method=PATCH&tab=trips" onsubmit="return confirm('Cancel this booking hold?');">
           <button type="submit" class="btn btn-sm btn-outline-secondary">Cancel Booking</button>
@@ -58,17 +58,17 @@ RAZORPAY_KEY_SECRET=your_test_key_secret</pre>
   </div>
 
   <!-- Booking Summary -->
-  <div class="col-lg-5">
-    <div class="card booking-card p-4">
+  <div class="col-lg-5 order-1 order-lg-2">
+    <div class="card booking-card p-3 p-md-4">
       <h5 class="mb-3">Booking Summary</h5>
       <% if (listing) { %>
-        <div class="d-flex gap-3 mb-3">
+        <div class="d-flex flex-column flex-sm-row gap-3 mb-3">
           <% if (img) { %>
-            <img src="<%= img %>" alt="<%= listing.title %>" style="width: 100px; height: 84px; object-fit: cover; border-radius: 0.75rem;">
+            <img src="<%= img %>" alt="<%= listing.title %>" class="pay-summary-img">
           <% } %>
-          <div>
-            <div class="fw-bold"><%= listing.title %></div>
-            <div class="small text-muted"><%= listing.location %>, <%= listing.country %></div>
+          <div class="min-w-0">
+            <div class="fw-bold break-anywhere"><%= listing.title %></div>
+            <div class="small text-muted break-anywhere"><%= listing.location %>, <%= listing.country %></div>
             <% if (listing.owner) { %>
               <div class="small text-muted">Host: <%= listing.owner.username %></div>
             <% } %>

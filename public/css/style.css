@@ -3,6 +3,7 @@ body {
    display: flex;
    flex-direction: column;
    min-height: 100vh;
+   overflow-x: clip;
 }
 
 .container {
@@ -11,7 +12,7 @@ body {
 
 /* Navbar */
 .navbar {
-    min-height: 5rem;
+    min-height: 4.5rem;
     background-color: white;
 }
 
@@ -24,37 +25,54 @@ body {
     color: #222222 !important;
 }
 
+.nav-username {
+    display: inline-block;
+    max-width: 10rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+}
+
 /* Footer */
-.f-info-links a:hover {
-    text-decoration: underline;
+.f-info {
+    text-align: center;
+    min-height: 7.5rem;
+    padding: 1.25rem 1rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .f-info-links, .f-info-socials, .f-info-brand {
    width: 100%;
    display: flex;
+   flex-wrap: wrap;
    align-items: center;
    justify-content: center;
+   gap: 0.75rem 1.25rem;
+}
+
+.f-info-links a {
+    color: #222222;
+    text-decoration: none;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
 }
 
 .f-info-socials i {
-  font-size: 1.2rem;
-  margin-right: 1rem;
-}
-
-.f-info {
-    text-align: center;
-    height: 8rem;
-    background-color: #ebebeb;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: space-evenly;
+  font-size: 1.25rem;
 }
 
 /* Cards */
 .listing-card {
     border: none !important;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
     position: relative;
 }
 
@@ -70,12 +88,17 @@ body {
     object-fit: cover !important;
 }
 
+.listing-card-img {
+    height: 20rem;
+}
+
 .card-body {
     padding: 0.5rem 0 0 0 !important;
 }
 
 .card-text {
     font-weight: 400;
+    overflow-wrap: anywhere;
 }
 
 .listing-link {
@@ -144,6 +167,7 @@ body {
 
 .btns {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
 }
 
@@ -169,23 +193,39 @@ body {
     font-size: 0.875rem;
 }
 
+/* Search form */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
 /* Filters bar */
 .filters-wrapper {
     display: flex;
     align-items: center;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
 }
 
 #filter {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
     align-items: center;
     gap: 1.5rem;
-    flex: 1;
-    padding-bottom: 0.25rem;
+    flex: 1 1 280px;
+    min-width: 0;
+    padding-bottom: 0.35rem;
 }
 
 .filter {
@@ -194,6 +234,7 @@ body {
     text-decoration: none;
     color: #222;
     white-space: nowrap;
+    flex-shrink: 0;
     padding-bottom: 0.35rem;
     border-bottom: 2px solid transparent;
     transition: opacity 0.15s ease, border-color 0.15s ease;
@@ -217,8 +258,8 @@ body {
 .tax-toggle {
     border: 1px solid #d0d0d0;
     border-radius: 0.75rem;
-    height: 3rem;
-    padding: 0 1rem;
+    min-height: 3rem;
+    padding: 0.45rem 1rem;
     display: flex;
     align-items: center;
     background: #fff;
@@ -229,7 +270,7 @@ body {
     background-color: #fe424d !important;
     color: #fff !important;
     border-radius: 25px !important;
-    padding: 0 1.25rem !important;
+    padding: 0.5rem 1.25rem !important;
     white-space: nowrap;
 }
 
@@ -245,8 +286,9 @@ body {
 
 .search-inp {
     border-radius: 25px !important;
-    padding: 0.5rem 1.5rem !important;
+    padding: 0.5rem 1.25rem !important;
     font-size: 0.95rem;
+    min-width: 0;
 }
 
 .filter-panel {
@@ -272,11 +314,171 @@ body {
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
+.booking-trip-img {
+    width: 120px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    flex-shrink: 0;
+}
+
+.pay-summary-img {
+    width: 100px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    flex-shrink: 0;
+}
+
+.host-bookings-table {
+    min-width: 720px;
+}
+
+.profile-avatar {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+.profile-listing-img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
 .edit-thumb {
     width: 100%;
     height: 110px;
     object-fit: cover;
     border-radius: 0.5rem;
+}
+
+.break-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        border-top: 1px solid #eaeaea;
+        margin-top: 0.5rem;
+        padding: 0.75rem 0 0.5rem;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 0.5rem 0.25rem;
+    }
+
+    .nav-username {
+        max-width: 14rem;
+    }
+
+    .show-img {
+        height: 21rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .listing-card-img {
+        height: 17rem;
+    }
+
+    .show-img {
+        height: 18rem;
+    }
+
+    #listing-map {
+        height: 260px;
+    }
+
+    .tax-toggle {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .tax-toggle .form-switch {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .search-form {
+        flex-wrap: wrap;
+    }
+
+    .search-form .search-inp {
+        flex: 1 1 100%;
+    }
+
+    .search-actions {
+        width: 100%;
+    }
+
+    .search-actions .btn {
+        flex: 1;
+    }
+
+    .listing-card-img {
+        height: 14rem;
+    }
+
+    .show-img {
+        height: 14.5rem;
+    }
+
+    #listing-map {
+        height: 230px;
+    }
+
+    #filter {
+        gap: 1.15rem;
+    }
+
+    .booking-trip-img {
+        width: 100%;
+        height: 160px;
+    }
+
+    .pay-summary-img {
+        width: 100%;
+        height: 150px;
+    }
+
+    .filter-panel {
+        padding: 0.875rem;
+    }
+
+    .booking-status-filters {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    .booking-status-filters .btn {
+        border-radius: 0.375rem !important;
+        flex: 1 1 auto;
+    }
+
+    .nav-tabs .nav-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .f-info {
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 576px) {
+    .w-sm-auto {
+        width: auto !important;
+    }
 }
 
 @media print {

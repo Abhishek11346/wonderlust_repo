@@ -1,7 +1,7 @@
 <% layout("/layouts/boilerplate") %>
 
 <div class="row mt-3">
-  <div class="col-md-6 offset-md-3">
+  <div class="col-12 col-sm-10 offset-sm-1 col-md-8 offset-md-2 col-lg-6 offset-lg-3">
     <h3>Edit Your Review</h3>
     <p class="text-muted">For <b><%= listing.title %></b></p>
 
@@ -28,8 +28,10 @@
         <div class="invalid-feedback">Please provide a comment.</div>
       </div>
 
-      <button type="submit" class="btn add-btn">Save Review</button>
-      <a href="/listings/<%= listing._id %>" class="btn btn-outline-secondary ms-2">Cancel</a>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn add-btn w-100 w-sm-auto px-4">Save Review</button>
+        <a href="/listings/<%= listing._id %>" class="btn btn-outline-secondary w-100 w-sm-auto">Cancel</a>
+      </div>
     </form>
   </div>
 </div>

@@ -4,14 +4,14 @@
   <div class="row g-4">
     <!-- User Summary & Change Password -->
     <div class="col-lg-4">
-      <div class="card booking-card p-4 mb-4">
+      <div class="card booking-card p-3 p-md-4 mb-4">
         <div class="d-flex align-items-center gap-3 mb-3">
-          <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center" style="width: 56px; height: 56px;">
+          <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center profile-avatar">
             <i class="fa-regular fa-user fa-lg"></i>
           </div>
-          <div>
-            <h4 class="mb-0"><%= user.username %></h4>
-            <div class="text-muted small"><%= user.email %></div>
+          <div class="min-w-0">
+            <h4 class="mb-0 break-anywhere"><%= user.username %></h4>
+            <div class="text-muted small break-anywhere"><%= user.email %></div>
           </div>
         </div>
 
@@ -41,7 +41,7 @@
         </div>
       </div>
 
-      <div class="card booking-card p-4">
+      <div class="card booking-card p-3 p-md-4">
         <h5 class="mb-3">Change Password</h5>
         <form method="POST" action="/profile/password" novalidate class="needs-validation">
           <div class="mb-3">
@@ -66,7 +66,7 @@
 
     <!-- My Listings -->
     <div class="col-lg-8">
-      <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h3 class="mb-0">My Listings (<%= myListings.length %>)</h3>
         <a href="/listings/new" class="btn add-btn btn-sm">+ New Listing</a>
       </div>
@@ -86,11 +86,11 @@
             <div class="col-md-6">
               <div class="card booking-card overflow-hidden h-100">
                 <a href="/listings/<%= listing._id %>">
-                  <img src="<%= cardImg %>" alt="<%= listing.title %>" style="width: 100%; height: 170px; object-fit: cover;">
+                  <img src="<%= cardImg %>" alt="<%= listing.title %>" class="profile-listing-img">
                 </a>
                 <div class="p-3 d-flex flex-column">
-                  <h6 class="mb-1"><a href="/listings/<%= listing._id %>" class="listing-link"><%= listing.title %></a></h6>
-                  <div class="small text-muted mb-2"><%= listing.location %>, <%= listing.country %> &middot; <%= listing.category %></div>
+                  <h6 class="mb-1 break-anywhere"><a href="/listings/<%= listing._id %>" class="listing-link"><%= listing.title %></a></h6>
+                  <div class="small text-muted mb-2 break-anywhere"><%= listing.location %>, <%= listing.country %> &middot; <%= listing.category %></div>
                   <div class="fw-semibold mb-3">&#8377;<%= Number(listing.price).toLocaleString("en-IN") %> / night</div>
                   <div class="d-flex gap-2 mt-auto">
                     <a href="/listings/<%= listing._id %>/edit" class="btn btn-sm btn-dark edit-btn">Edit</a>

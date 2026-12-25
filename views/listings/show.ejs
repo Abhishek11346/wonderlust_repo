@@ -4,8 +4,8 @@
   <div class="col-lg-10 offset-lg-1">
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
       <div>
-        <h2 class="mb-1"><%= listing.title %></h2>
-        <div class="text-muted">
+        <h2 class="mb-1 break-anywhere"><%= listing.title %></h2>
+        <div class="text-muted break-anywhere">
           <% if (avgRating !== null) { %>
             <span class="rating-badge me-2"><i class="fa-solid fa-star"></i> <%= avgRating %> (<%= reviewCount %> review<%= reviewCount === 1 ? '' : 's' %>)</span>
           <% } else { %>
@@ -70,7 +70,7 @@
           <span><i class="fa-solid fa-bath me-1"></i><%= listing.bathrooms ?? 1 %> bathroom<%= (listing.bathrooms ?? 1) === 1 ? '' : 's' %></span>
         </div>
 
-        <p><%= listing.description %></p>
+        <p class="break-anywhere"><%= listing.description %></p>
 
         <% if (listing.amenities && listing.amenities.length > 0) { %>
           <div class="mb-3">
@@ -95,8 +95,8 @@
 
       <!-- Booking card -->
       <div class="col-lg-5">
-        <div class="card booking-card p-4">
-          <div class="d-flex justify-content-between align-items-baseline mb-3">
+        <div class="card booking-card p-3 p-md-4">
+          <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-3">
             <div>
               <span class="fs-4 fw-bold">&#8377;<%= Number(listing.price).toLocaleString("en-IN") %></span>
               <span class="text-muted">/ night</span>
@@ -111,12 +111,12 @@
           <% } else if (currUser) { %>
             <form method="POST" action="/listings/<%= listing._id %>/bookings" novalidate class="needs-validation" id="booking-form">
               <div class="row g-2 mb-3">
-                <div class="col-6">
+                <div class="col-12 col-sm-6">
                   <label for="checkIn" class="form-label small fw-semibold">Check-in</label>
                   <input type="date" id="checkIn" name="booking[checkIn]" min="<%= todayIso %>" class="form-control" required>
                   <div class="invalid-feedback">Select a valid check-in date.</div>
                 </div>
-                <div class="col-6">
+                <div class="col-12 col-sm-6">
                   <label for="checkOut" class="form-label small fw-semibold">Check-out</label>
                   <input type="date" id="checkOut" name="booking[checkOut]" min="<%= todayIso %>" class="form-control" required>
                   <div class="invalid-feedback">Select a check-out date after check-in.</div>
@@ -224,17 +224,17 @@
           <% for (const review of listing.reviews) { %>
             <div class="col-md-6">
               <div class="card h-100 p-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="card-title mb-0">@<%= review.author ? review.author.username : 'anonymous' %></h6>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                  <h6 class="card-title mb-0 break-anywhere">@<%= review.author ? review.author.username : 'anonymous' %></h6>
                   <% if (review.createdAt) { %>
                     <span class="small text-muted"><%= new Date(review.createdAt).toLocaleDateString("en-IN") %></span>
                   <% } %>
                 </div>
                 <p class="starability-result card-text my-1" data-rating="<%= review.rating %>">Rated: <%= review.rating %> stars</p>
-                <p class="card-text mt-2"><%= review.comment %></p>
+                <p class="card-text mt-2 break-anywhere"><%= review.comment %></p>
 
                 <% if (currUser && review.author && review.author.equals(currUser._id)) { %>
-                  <div class="d-flex gap-2 mt-auto">
+                  <div class="d-flex flex-wrap gap-2 mt-auto">
                     <a href="/listings/<%= listing._id %>/reviews/<%= review._id %>/edit" class="btn btn-sm btn-outline-dark">Edit</a>
                     <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
                       <button class="btn btn-sm btn-dark">Delete</button>
