@@ -1,26 +1,33 @@
+require("dotenv").config();
 const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
-const Listing = require('../models/listing');
-const initData= require("./data.js");
+const Listing = require('../models/listing.js');
+const User = require('../models/user.js');
+const initData = require("./data.js");
 
-main()
-    .then(() => console.log('Connected to MongoDB'))
-    .catch(err => console.log(err));
+const MONGO_URL = process.env.MONGO_URL || "mongodb://localhost:27017/wonderlust";
 
 async function main() {
-    await mongoose.connect('mongodb://localhost:27017/wonderlust');     
-} 
-
-// console.log(initData.data);
+    await mongoose.connect(MONGO_URL);
+    console.log('Connected to MongoDB');
+}
 
 const initDB = async () => {
-    await Listing.deleteMany({}); // Clear existing listings
-    initData.data = initData.data.map((obj)=> ({...obj, owner: "68a2b162f96b9a8b900ad214"}));
-    await Listing.insertMany(initData.data); // Insert initial data
-    console.log('Initial data inserted successfully');
+    await main();
+    const existingUser = await User.findOne({});
+    const ownerId = existingUser ? existingUser._id : "68a2b162f96b9a8b900ad214";
+
+    await Listing.deleteMany({});
+    const seeded = initData.data.map((obj) => ({
+        ...obj,
+        images: obj.image ? [obj.image] : [],
+        owner: ownerId,
+    }));
+    await Listing.insertMany(seeded);
+    console.log(`Initial data inserted successfully (${seeded.length} listings, owner: ${ownerId})`);
+    await mongoose.disconnect();
 };
 
-initDB();
-   
-
-    
+initDB().catch((err) => {
+    console.error(err);
+    process.exit(1);
+});

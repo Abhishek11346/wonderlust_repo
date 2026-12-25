@@ -1,70 +1,109 @@
 <% layout("/layouts/boilerplate") %>
-<body>
-  <div class="row mt-3">
-    <div class="col-6 offset-3">
+
+<div class="row mt-3">
+  <div class="col-md-8 offset-md-2">
     <h3>Edit Listing</h3>
     <form method="POST" action="/listings/<%= listing._id %>?_method=PATCH" novalidate class="needs-validation" enctype="multipart/form-data">
       <div class="mb-3">
         <label for="title" class="form-label">Title:</label>
-        <input  class="form-control" type="text" id="title" name="listing[title]" value="<%= listing.title %>" required>
-           <div class="valid-feedback">
-              Looks good!
-           </div>
-      </div>  
-      
+        <input class="form-control" type="text" id="title" name="listing[title]" value="<%= listing.title %>" required>
+        <div class="invalid-feedback">Please provide a title.</div>
+      </div>
+
       <div class="mb-3">
         <label for="description" class="form-label">Description:</label>
-        <textarea class="form-control" id="description" name="listing[description]" required><%= listing.description %></textarea>
-           <div class="valid-feedback">
-            Looks good!
+        <textarea class="form-control" id="description" name="listing[description]" rows="3" required><%= listing.description %></textarea>
+        <div class="invalid-feedback">Please provide a valid description.</div>
+      </div>
+
+      <% if (listingImages && listingImages.length > 0) { %>
+        <div class="mb-3">
+          <div class="form-label">Current Images (check to remove):</div>
+          <div class="row g-2">
+            <% listingImages.forEach((img, idx) => { %>
+              <div class="col-md-3 col-6">
+                <img src="<%= img.url %>" class="edit-thumb" alt="Listing image <%= idx + 1 %>">
+                <div class="form-check mt-1">
+                  <input class="form-check-input" type="checkbox" name="removeImages" value="<%= img.filename %>" id="remove-img-<%= idx %>">
+                  <label class="form-check-label small" for="remove-img-<%= idx %>">Remove</label>
+                </div>
+              </div>
+            <% }) %>
           </div>
-          <div class="invalid-feedback">
-              Please provide a valid description.
-            </div>
+        </div>
+      <% } %>
+
+      <div class="mb-3">
+        <label for="images" class="form-label">Add More Images (optional, up to 5):</label>
+        <input class="form-control" type="file" id="images" name="listing[images]" accept="image/*" multiple>
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price per night (&#8377;):</label>
+          <input class="form-control" type="number" min="0" id="price" name="listing[price]" value="<%= listing.price %>" required>
+          <div class="invalid-feedback">Please provide a valid price.</div>
+        </div>
+        <div class="mb-3 col-md-8">
+          <label for="category" class="form-label">Category:</label>
+          <select id="category" name="listing[category]" class="form-select" required>
+            <% for (const cat of categories) { %>
+              <option value="<%= cat %>" <%= listing.category === cat ? 'selected' : '' %>><%= cat %></option>
+            <% } %>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="maxGuests" class="form-label">Max Guests:</label>
+          <input type="number" min="1" id="maxGuests" name="listing[maxGuests]" value="<%= listing.maxGuests || 2 %>" class="form-control" required>
+        </div>
+        <div class="mb-3 col-md-4">
+          <label for="bedrooms" class="form-label">Bedrooms:</label>
+          <input type="number" min="0" id="bedrooms" name="listing[bedrooms]" value="<%= listing.bedrooms ?? 1 %>" class="form-control" required>
+        </div>
+        <div class="mb-3 col-md-4">
+          <label for="bathrooms" class="form-label">Bathrooms:</label>
+          <input type="number" min="0" id="bathrooms" name="listing[bathrooms]" value="<%= listing.bathrooms ?? 1 %>" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-6">
+          <label for="location" class="form-label">Location:</label>
+          <input class="form-control" type="text" id="location" name="listing[location]" value="<%= listing.location %>" required>
+          <div class="invalid-feedback">Please provide a valid location.</div>
+        </div>
+        <div class="mb-3 col-md-6">
+          <label for="country" class="form-label">Country:</label>
+          <input class="form-control" type="text" id="country" name="listing[country]" value="<%= listing.country %>" required>
+          <div class="invalid-feedback">Please provide a valid country.</div>
+        </div>
       </div>
 
       <div class="mb-3">
-        Original Listing Image <br>
-        <img  src="<%= originalImageUrl %>" width="300rem">
-      </div>
-
-
-      <div class="mb-3">
-        <label for="image" class="form-label">Upload Listing Image:</label>
-        <input  class="form-control" type="file" id="image" name="listing[image]"  required>
-      </div> 
-      
-     <div class="row">
-      <div class="mb-3 col-md-4">
-        <label for="price" class="form-label">Price:</label>
-        <input class="form-control" type="number" id="price" name="listing[price]" value="<%= listing.price %>" required>
-            <div class="invalid-feedback">
-              Please provide a valid price.
+        <div class="form-label">Amenities:</div>
+        <div class="d-flex flex-wrap gap-3">
+          <% const currentAmenities = listing.amenities || []; %>
+          <% for (const amenity of amenitiesList) { %>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                name="listing[amenities]"
+                value="<%= amenity %>"
+                id="edit-amenity-<%= amenity.replace(/[^a-zA-Z0-9]/g, '') %>"
+                <%= currentAmenities.includes(amenity) ? 'checked' : '' %>
+              >
+              <label class="form-check-label" for="edit-amenity-<%= amenity.replace(/[^a-zA-Z0-9]/g, '') %>"><%= amenity %></label>
             </div>
+          <% } %>
+        </div>
       </div>
 
-      <div class="mb-3 col-md-8">
-        <label for="location" class="form-label">Location:</label>
-        <input class="form-control" type="text" id="location" name="listing[location]" value="<%= listing.location %>" required>
-             <div class="invalid-feedback">
-              Please provide a valid location.
-            </div>
-       </div> 
-      </div>
-     
-      <div class="mb-3">
-        <label for="country" class="form-label">Country:</label>
-        <input class="form-control" type="text" id="country" name="listing[country]" value="<%= listing.country %>" required>
-             <div class="invalid-feedback">
-              Please provide a valid country.
-            </div>
-      </div>
-
-        <button type="submit" class="btn btn-dark add-btn mt-3">Update</button>
+      <button type="submit" class="btn btn-dark add-btn mt-2">Update Listing</button>
+      <a href="/listings/<%= listing._id %>" class="btn btn-outline-secondary mt-2 ms-2">Cancel</a>
     </form>
-   </div>
- </div>
-
-    <script src="/js/script.js"></script>
-    
-</body>
+  </div>
+</div>
